@@ -1,5 +1,5 @@
 <?php
-$title = $title ?? 'Home';
+$title = $title ?? 'Trang chủ';
 $message = $message ?? '';
 $loginSuccess = ($_GET['login'] ?? '') === 'success';
 ?>
@@ -11,17 +11,10 @@ $loginSuccess = ($_GET['login'] ?? '') === 'success';
     <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-    <header class="topbar">
-        <strong>Mini Training Center</strong>
-        <nav>
-            <a href="/">Trang chủ</a>
-            <a href="/courses">Khóa học</a>
-            <a href="/login">Đăng nhập</a>
-        </nav>
-    </header>
+    <?php require dirname(__DIR__) . '/views/partials/topbar.php'; ?>
     <main class="container">
         <?php if ($loginSuccess): ?>
-            <div class="alert success">Đăng nhập yêu cầu xử lý thành công! Bạn đã được điều hướng về trang chủ.</div>
+            <div class="alert success">Đăng nhập thành công! Chào mừng trở lại.</div>
         <?php endif; ?>
         <section class="hero">
             <h1><?= htmlspecialchars($title) ?></h1>
@@ -34,7 +27,7 @@ $loginSuccess = ($_GET['login'] ?? '') === 'success';
             </div>
             <div class="card">
                 <h3>JSON Response</h3>
-                <p>Truy cập <code>/health</code> để kiểm tra hệ thống.</p>
+                <p>Truy cập <code>/health</code> hoặc API <code>/api/courses</code>.</p>
             </div>
             <div class="card">
                 <h3>Redirect Response</h3>
@@ -46,5 +39,7 @@ $loginSuccess = ($_GET['login'] ?? '') === 'success';
             </div>
         </section>
     </main>
+
+    <?php require dirname(__DIR__) . '/views/partials/theme-script.php'; ?>
 </body>
 </html>

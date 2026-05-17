@@ -1,5 +1,5 @@
 <?php
-$title = $title ?? 'Đăng nhập';
+$title = $title ?? 'Đăng nhập hệ thống';
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -9,27 +9,22 @@ $title = $title ?? 'Đăng nhập';
     <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-    <header class="topbar">
-        <strong>Mini Training Center</strong>
-        <nav>
-            <a href="/">Trang chủ</a>
-            <a href="/courses">Khóa học</a>
-        </nav>
-    </header>
+    <?php require dirname(__DIR__, 2) . '/views/partials/topbar.php'; ?>
     <main class="container">
-        <h1>Đăng nhập Portal Quản lý</h1>
-        <p>Trang minh họa việc tách nhóm chức năng xác thực và xử lý phản hồi điều hướng.</p>
+        <h1><?= htmlspecialchars($title) ?></h1>
         <form class="form-card" method="POST" action="/login">
             <div class="form-group">
-                <label>Email tài khoản</label>
-                <input type="email" name="email" placeholder="giao-vu@titancenter.edu.vn">
+                <label>Tên đăng nhập (Demo)</label>
+                <input type="text" name="username" placeholder="Nhập tên bất kỳ" required>
             </div>
             <div class="form-group">
-                <label>Mật khẩu</label>
-                <input type="password" name="password" placeholder="******">
+                <label>Mật khẩu (Demo)</label>
+                <input type="password" name="password" placeholder="Nhập mật khẩu bất kỳ" required>
             </div>
-            <button type="submit">Đăng nhập</button>
+            <button type="submit" class="button">Đăng nhập ngay</button>
         </form>
     </main>
+
+    <?php require dirname(__DIR__, 2) . '/views/partials/theme-script.php'; ?>
 </body>
 </html>

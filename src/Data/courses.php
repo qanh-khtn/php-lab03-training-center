@@ -8,7 +8,7 @@ return [
         'name' => 'Nền tảng Toán học cho Lập trình viên',
         'instructor' => 'Thầy Nguyễn Minh A',
         'tuition' => 1800000,
-        'quantity' => 24
+        'quantity' => 4
     ],
     [
         'id' => 2,
@@ -16,7 +16,7 @@ return [
         'name' => 'Phân tích Dữ liệu với Python & Pandas',
         'instructor' => 'Nguyễn Văn B',
         'tuition' => 2600000,
-        'quantity' => 18
+        'quantity' => 0
     ],
     [
         'id' => 3,

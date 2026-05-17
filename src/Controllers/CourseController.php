@@ -32,8 +32,13 @@ class CourseController {
                 'error' => 'Vui lòng nhập đầy đủ và chính xác thông tin khóa học.'
             ], 422);
         }
-        // Giả lập lưu thành công và redirect
         Response::redirect('/courses?created=1');
+    }
+
+    public function apiIndex(): void
+    {
+        $courses = $this->getCourses();
+        Response::json(200, $courses);
     }
 
     private function getCourses(): array {

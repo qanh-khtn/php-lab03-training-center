@@ -23,53 +23,52 @@ function stockClass(int $quantity): string {
     <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-    <header class="topbar">
-        <strong>Mini Training Center</strong>
-        <nav>
-            <a href="/">Trang chủ</a>
-            <a href="/courses">Khóa học</a>
-            <a href="/login">Đăng nhập</a>
-        </nav>
-    </header>
+    <?php require dirname(__DIR__, 2) . '/views/partials/topbar.php'; ?>
     <main class="container">
         <?php if ($created): ?>
             <div class="alert success">Khóa học đã được tạo thành công. Luồng điều hướng (Redirect) hoạt động tốt!</div>
         <?php endif; ?>
         <div class="page-header">
-            <div>
-                <h1>Danh sách khóa học</h1>
-                <p>Trang này được xử lý bởi CourseController@index.</p>
+            <div class="page-header-row">
+                <div>
+                    <h1>Danh sách khóa học</h1>
+                    <p>Trang này được xử lý bởi CourseController@index.</p>
+                </div>
+                <a class="button" href="/courses/create">Mở khóa học mới</a>
             </div>
-            <a class="button" href="/courses/create">Mở khóa học mới</a>
         </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Mã lớp</th>
-                    <th>Tên khóa học</th>
-                    <th>Giảng viên</th>
-                    <th>Học phí</th>
-                    <th>Số chỗ còn lại</th>
-                    <th>Trạng thái</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($courses as $course): ?>
-                <tr>
-                    <td><?= htmlspecialchars($course['course_code']) ?></td>
-                    <td><strong><?= htmlspecialchars($course['name']) ?></strong></td>
-                    <td><?= htmlspecialchars($course['instructor']) ?></td>
-                    <td><?= number_format($course['tuition']) ?> VND</td>
-                    <td><?= htmlspecialchars((string)$course['quantity']) ?></td>
-                    <td>
-                        <span class="badge <?= stockClass((int)$course['quantity']) ?>">
-                            <?= stockStatus((int)$course['quantity']) ?>
-                        </span>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã lớp</th>
+                        <th>Tên khóa học</th>
+                        <th>Giảng viên</th>
+                        <th>Học phí</th>
+                        <th>Số chỗ còn lại</th>
+                        <th class="status-column">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($courses as $course): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($course['course_code'] ?? '') ?></td>
+                        <td><strong><?= htmlspecialchars($course['name'] ?? '') ?></strong></td>
+                        <td><?= htmlspecialchars($course['instructor'] ?? '') ?></td>
+                        <td><?= number_format((float)($course['tuition'] ?? 0)) ?> VND</td>
+                        <td><?= htmlspecialchars((string)($course['quantity'] ?? 0)) ?></td>
+                        <td class="status-cell">
+                            <span class="badge <?= stockClass((int)($course['quantity'] ?? 0)) ?>">
+                                <?= stockStatus((int)($course['quantity'] ?? 0)) ?>
+                            </span>
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
     </main>
+
+    <?php require dirname(__DIR__, 2) . '/views/partials/theme-script.php'; ?>
 </body>
 </html>
